@@ -39,68 +39,46 @@ public class TouristController
 	@GetMapping("/get-tourist/{id}")
 	public ResponseEntity<?> getTourist(@PathVariable("id") Integer id)
 	{
-		try
-		{
+
 			Tourist tourist = service.fetchTouristById(id);
 			return new ResponseEntity<Tourist>(tourist, HttpStatus.OK);
-		}
-		catch(Exception e)
-		{
-			return new ResponseEntity<String>(e.getMessage(),HttpStatus.BAD_REQUEST);
-		}
+
 	}
 	
 	@GetMapping("/get-tourists")
-	public ResponseEntity<List> getAllTourist()
+	public ResponseEntity<List<Tourist>> getAllTourist()
 	{
 		
 			List<Tourist> tourists=service.fetchAllTouristInfo();
-			return new ResponseEntity<List>(tourists, HttpStatus.OK);
+			return new ResponseEntity<List<Tourist>>(tourists, HttpStatus.OK);
 		
 	}
 	
 	@PutMapping("/update-tourist")
 	public ResponseEntity<String> updateTourist(@RequestBody Tourist tourist)
 	{
-		try
-		{
+
 			String res=service.updateTouristInfo(tourist);
 			return new ResponseEntity<String>(res, HttpStatus.OK);
-		}
-		catch(Exception e)
-		{
-			return new ResponseEntity<String>(e.getMessage(),HttpStatus.BAD_REQUEST);
-		}
+
 		
 	}
 	
 	@PatchMapping("/update-budget/{id}/{budget}")
 	public ResponseEntity<String> updateTheTourist(@PathVariable("id") Integer id, @PathVariable("budget")Double budget)
 	{
-		try
-		{
 			String res=service.updateTheTouristBudget(id, budget);
 			return new ResponseEntity<String>(res, HttpStatus.OK);
-		}
-		catch(Exception e)
-		{
-			return new ResponseEntity<String>(e.getMessage(),HttpStatus.BAD_REQUEST);
-		}
+
 		
 	}
 	
 	@DeleteMapping("/delete-tourist/{id}")
 	public ResponseEntity<String> updateTourist(@PathVariable("id") Integer id)
 	{
-		try
-		{
 			String res=service.deleteTouristInfoById(id);
 			return new ResponseEntity<String>(res, HttpStatus.OK);
-		}
-		catch(Exception e)
-		{
-			return new ResponseEntity<String>(e.getMessage(),HttpStatus.BAD_REQUEST);
-		}
+
 		
 	}
 	
